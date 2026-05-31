@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: gopass-postgres
+    environment:
+      POSTGRES_DB: gopass_db
+      POSTGRES_USER: gopass
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/scripts:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  postgres_data:
